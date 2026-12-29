@@ -15,7 +15,7 @@ func Validate(ctx context.Context, v Validation) error {
 
 	sql, err := parseSqlParams(v.Sql, mergeParamsAndMatrix(v.Params, v.Identifier.MatrixValue))
 	if err != nil {
-		return fmt.Errorf("error occurred while parseing SQL with parameters: %v", err)
+		return fmt.Errorf("error occurred while parsing SQL with parameters: %v", err)
 	}
 	SendDebugLog(fmt.Sprintf("SQL-after-parse: %s", sql))
 
@@ -101,5 +101,5 @@ func generateAlertMessage(v Validation, parsedSql string, queryResult []BigQuery
 	case "simple", "":
 		return validationIdMsg + fmt.Sprintf("*Description:*\n%s\n", parsedDescription), nil
 	}
-	return "", errors.New("alert_format only accepts simple or verobse currently (if empty, simple format is applied)")
+	return "", errors.New("alert_format only accepts simple or verbose currently (if empty, simple format is applied)")
 }

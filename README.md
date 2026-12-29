@@ -92,7 +92,7 @@ SELECT count(*) FROM foo
 
 ### SQL Parameters
 
-You can write parameters to set in SQL with an associative aray in `params:` in YAML files.
+You can write parameters to set in SQL with an associative array in `params:` in YAML files.
 
 e.g.
 ```
@@ -138,7 +138,7 @@ You can write matrix to set in SQL in YAML files. The example above is equivalen
 
 ### Expected Row Count / Expression
 
-Coppe accepts either `row_count:` or `expression:` under `expectation:`. 
+Coppe accepts either `row_count:` or `expression:` under `expect:`. 
 
 In `row_count:`, you can specify the expected row size of the query result.
 
@@ -148,11 +148,11 @@ In `expression:`, you can write an expression that should be true using the colu
 - ...
   sql: SELECT table_name, count(*) as error_count ...
   ...
-  expected:
+  expect:
     expression: table_name == "foo" && error_count > 10
 ```
 
-\* You cannot write both row_count and expression together under expectation in one monitoring item.
+\* You cannot write both row_count and expression together under `expect:` in one monitoring item.
 
 ### Alert Channel
 
